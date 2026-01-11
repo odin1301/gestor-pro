@@ -1,0 +1,268 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #f5f5f0;
+  --foreground: #1a1a1a;
+  --card-bg: #fefef8;
+  --input-bg: #fefef8;
+  --border-color: #d4d4c8;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+/* ==================== CARDS ==================== */
+[class*="Card"] {
+  background: var(--card-bg) !important;
+  border: 1px solid var(--border-color) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06) !important;
+}
+
+[class*="CardHeader"] {
+  padding: 20px 24px !important;
+  border-bottom: 1px solid #e8e8e0 !important;
+}
+
+[class*="CardTitle"] {
+  font-size: 20px !important;
+  font-weight: 600 !important;
+  color: #2c3e50 !important;
+  margin: 0 !important;
+}
+
+[class*="CardDescription"] {
+  font-size: 14px !important;
+  color: #7f8c8d !important;
+  margin-top: 4px !important;
+}
+
+[class*="CardContent"] {
+  padding: 24px !important;
+}
+
+/* ==================== INPUTS ==================== */
+input[type="text"],
+input[type="number"],
+input[type="date"],
+input[type="email"],
+textarea,
+select {
+  background-color: var(--input-bg) !important;
+  border: 1.5px solid var(--border-color) !important;
+  border-radius: 8px !important;
+  padding: 11px 14px !important;
+  font-size: 14px !important;
+  color: #2c3e50 !important;
+  transition: all 0.2s ease !important;
+  width: 100% !important;
+  font-family: 'Inter', sans-serif !important;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  outline: none !important;
+  border-color: #5dd3b3 !important;
+  box-shadow: 0 0 0 3px rgba(93, 211, 179, 0.1) !important;
+  background-color: #ffffff !important;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #95a5a6 !important;
+}
+
+label {
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  color: #34495e !important;
+  margin-bottom: 6px !important;
+  display: block !important;
+}
+
+/* ==================== BOTONES ==================== */
+button {
+  font-family: 'Inter', sans-serif !important;
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  border-radius: 8px !important;
+  padding: 11px 20px !important;
+  transition: all 0.2s ease !important;
+  cursor: pointer !important;
+  border: none !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+}
+
+button:disabled {
+  opacity: 0.5 !important;
+  cursor: not-allowed !important;
+}
+
+button[type="submit"] {
+  background-color: #34495e !important;
+  color: white !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12) !important;
+}
+
+button[type="submit"]:hover:not(:disabled) {
+  background-color: #2c3e50 !important;
+  transform: translateY(-1px) !important;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15) !important;
+}
+
+button[type="button"] {
+  background-color: white !important;
+  color: #34495e !important;
+  border: 1.5px solid #d4d4c8 !important;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05) !important;
+}
+
+button[type="button"]:hover:not(:disabled) {
+  background-color: #f8f8f4 !important;
+  border-color: #bbb !important;
+}
+
+/* ==================== SELECTS ==================== */
+[data-radix-select-trigger] {
+  background-color: var(--input-bg) !important;
+  border: 1.5px solid var(--border-color) !important;
+  border-radius: 8px !important;
+  padding: 11px 14px !important;
+  font-size: 14px !important;
+  color: #2c3e50 !important;
+  min-height: 44px !important;
+  width: 100% !important;
+}
+
+[data-radix-portal] {
+  position: fixed !important;
+  z-index: 999999 !important;
+  pointer-events: none !important;
+}
+
+[data-radix-portal] > * {
+  pointer-events: auto !important;
+}
+
+[data-radix-select-content],
+[data-radix-dropdown-menu-content],
+[data-radix-popover-content] {
+  position: fixed !important;
+  background-color: #ffffff !important;
+  border: 1.5px solid #d4d4c8 !important;
+  border-radius: 10px !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12) !important;
+  z-index: 999999 !important;
+  padding: 6px !important;
+  max-width: 400px !important;
+}
+
+[data-radix-select-viewport] {
+  max-height: 320px !important;
+  overflow-y: auto !important;
+  background-color: white !important;
+  padding: 4px !important;
+}
+
+[data-radix-select-item] {
+  padding: 10px 14px !important;
+  cursor: pointer !important;
+  border-radius: 6px !important;
+  background-color: white !important;
+  color: #333 !important;
+  font-size: 14px !important;
+  outline: none !important;
+}
+
+[data-radix-select-item]:hover,
+[data-radix-select-item][data-highlighted] {
+  background-color: #f0f0ea !important;
+}
+
+[data-radix-select-item][data-state="checked"] {
+  background-color: #e3f7f1 !important;
+  color: #2c3e50 !important;
+  font-weight: 500 !important;
+}
+
+/* ==================== MODALES ==================== */
+[data-radix-dialog-overlay] {
+  background-color: rgba(0, 0, 0, 0.6) !important;
+  z-index: 999998 !important;
+  position: fixed !important;
+  inset: 0 !important;
+}
+
+[data-radix-dialog-content] {
+  position: fixed !important;
+  top: 50% !important;
+  left: 50% !important;
+  transform: translate(-50%, -50%) !important;
+  z-index: 999999 !important;
+  background: white !important;
+  border-radius: 12px !important;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2) !important;
+  max-height: 90vh !important;
+  width: 90vw !important;
+  max-width: 900px !important;
+  overflow-y: auto !important;
+  padding: 24px !important;
+}
+
+/* ==================== SCROLLBARS ==================== */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f5f5f0;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c8c8c0;
+  border-radius: 6px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #b0b0a8;
+}
+
+/* ==================== RESPONSIVE ==================== */
+@media (max-width: 1024px) {
+  [data-radix-dialog-content] {
+    width: 95vw !important;
+    max-height: 95vh !important;
+    padding: 20px !important;
+  }
+  
+  [class*="CardContent"] {
+    padding: 16px !important;
+  }
+}
+
+@media (max-width: 640px) {
+  button {
+    width: 100% !important;
+  }
+  
+  .grid {
+    grid-template-columns: 1fr !important;
+  }
+}
